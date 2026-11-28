@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.5](https://github.com/FantasticDevHQ/effect-config/compare/v0.1.4...v0.1.5) (2026-11-28)
+
+
+### Continuous Integration
+
+* **standards:** inherit pull request ticket linkage (OSS-60) ([a65ddcc](https://github.com/FantasticDevHQ/effect-config/commit/a65ddcc63a61680b7cc6c7457ba69c1660c2ccdc))
+* **standards:** OSS-60 inherit ticket linkage from the pull request ([#18](https://github.com/FantasticDevHQ/effect-config/issues/18)) ([a65ddcc](https://github.com/FantasticDevHQ/effect-config/commit/a65ddcc63a61680b7cc6c7457ba69c1660c2ccdc))
+
 ## [0.1.4](https://github.com/FantasticDevHQ/effect-config/compare/v0.1.3...v0.1.4) (2026-11-21)
 
 
