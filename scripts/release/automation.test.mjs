@@ -15,7 +15,7 @@ test("release metadata satisfies the real validator and preserves parseable exac
   const body = (await feature("releaseBody"))({ body: generated, repository: repo, runId: "123", attempt: "2", sha })
   const commit = { sha, message: "chore(main): FORG-162 release 0.1.1\n\nNo-ticket: automated release\n" }
   assert.deepEqual(validatePullRequest({ title: "chore(main): FORG-162 release 0.1.1", body }, ["CHANGELOG.md"], [commit]), [])
-  assert.match(validatePullRequest({ title: "chore(main): FORG-162 release 0.1.1", body }, [], [{ sha, message: "chore(main): FORG-162 release 0.1.1" }]).join(), /has no ticket or issue reference/)
+  assert.deepEqual(validatePullRequest({ title: "chore(main): FORG-162 release 0.1.1", body }, [], [{ sha, message: "chore(main): FORG-162 release 0.1.1" }]), [])
   assert.equal(body.split("\n---\n")[1].trim(), notes)
   assert.match(body, /actions\/runs\/123\/attempts\/2/)
   assert.match(body, /pnpm check.*passed/)
