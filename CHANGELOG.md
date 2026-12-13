@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.6](https://github.com/FantasticDevHQ/effect-config/compare/v0.1.5...v0.1.6) (2026-12-12)
+
+
+### Continuous Integration
+
+* **security:** OSS-101 isolate release App credentials ([#22](https://github.com/FantasticDevHQ/effect-config/issues/22)) ([cf641ff](https://github.com/FantasticDevHQ/effect-config/commit/cf641ffff175a0b73f91a2efdb9cf4c482dacf20))
+* **security:** OSS-92 harden contributor workflow ownership ([#20](https://github.com/FantasticDevHQ/effect-config/issues/20)) ([001eb8d](https://github.com/FantasticDevHQ/effect-config/commit/001eb8dea2763ccdb1213d1b44ebb150f212b67e))
+
 ## [0.1.5](https://github.com/FantasticDevHQ/effect-config/compare/v0.1.4...v0.1.5) (2026-11-28)
 
 
