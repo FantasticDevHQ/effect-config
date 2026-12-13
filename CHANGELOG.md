@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.7](https://github.com/FantasticDevHQ/effect-config/compare/v0.1.6...v0.1.7) (2026-12-13)
+
+
+### Continuous Integration
+
+* **security:** OSS-109 add read-only release credential verification ([#23](https://github.com/FantasticDevHQ/effect-config/issues/23)) ([0472131](https://github.com/FantasticDevHQ/effect-config/commit/0472131146c887306bfba3134bd9b049043c2806))
+
 ## [0.1.6](https://github.com/FantasticDevHQ/effect-config/compare/v0.1.5...v0.1.6) (2026-12-12)
 
 
