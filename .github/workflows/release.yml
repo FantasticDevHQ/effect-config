@@ -1,11 +1,10 @@
 name: Release
 # Maintains auto-merging release PRs on main and publishes their tags in the same run.
 # Manual v<semver> tags and existing-tag recovery remain supported.
-# Verify runs on UbiCloud. Only Publish runs on a GitHub-hosted runner: an
-# owner-approved exception (2026-11-18, FORG-155), because npm trusted
-# publishing and provenance reject self-hosted runners. Publish builds the tag
-# on that runner and publishes its own build, which must have exactly the npm
-# integrity of the tarball verified on UbiCloud. See docs/releasing.md.
+# Public OSS workflows run on GitHub-hosted ubuntu-24.04 runners (including
+# Publish, which uses npm trusted publishing and SLSA provenance). Publish
+# rebuilds the verified tag commit and requires its tarball to match the
+# verified npm integrity. See docs/releasing.md.
 on:
   push:
     branches: [main]
@@ -28,7 +27,7 @@ jobs:
     environment: release-automation
     name: Release PR
     if: github.ref == 'refs/heads/main' && inputs.release_tag == ''
-    runs-on: ubicloud-standard-2-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write # tag and GitHub release
@@ -111,7 +110,7 @@ jobs:
        (github.event_name == 'workflow_dispatch' && startsWith(inputs.release_tag, 'v')))
     env:
       RELEASE_TAG: ${{ inputs.release_tag || needs.release-please.outputs.tag_name || github.ref_name }}
-    runs-on: ubicloud-standard-2-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
       version: ${{ steps.pack.outputs.version }}
@@ -169,7 +168,6 @@ jobs:
     name: Publish
     needs: [release-please, verify]
     if: always() && !cancelled() && needs.verify.result == 'success'
-    # Owner-approved exception: npm trusted publishing and provenance need a cloud-hosted runner.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: npm

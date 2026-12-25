@@ -31,10 +31,10 @@ test("publication requires the exact version, integrity and SLSA provenance", ()
   assert.ok(publicationErrors(undefined, expected).length >= 2)
 })
 
-test("release workflow keeps the GitHub-hosted runner to the Publish job only", () => {
+test("release workflow runs all jobs on ubuntu-24.04 and limits OIDC to Publish", () => {
   const workflow = readFileSync(new URL("../../.github/workflows/release.yml", import.meta.url), "utf8")
   const runners = [...workflow.matchAll(/^\s+runs-on:\s*(\S+)/gm)].map((match) => match[1])
-  assert.deepEqual(runners, ["ubicloud-standard-2-ubuntu-2404", "ubicloud-standard-2-ubuntu-2404", "ubuntu-24.04"])
+  assert.deepEqual(runners, ["ubuntu-24.04", "ubuntu-24.04", "ubuntu-24.04"])
   const publish = workflow.slice(workflow.indexOf("\n  publish:"))
   assert.match(publish, /runs-on: ubuntu-24\.04/)
   assert.match(publish, /environment: npm/)
@@ -62,7 +62,7 @@ test("Publish builds the verified commit on its runner and publishes that build 
     return index
   })
   assert.deepEqual(order, [...order].sort((a, b) => a - b), "steps run in this order")
-  assert.doesNotMatch(publish, /download-artifact/, "Publish uses its own build, not the UbiCloud tarball")
+  assert.doesNotMatch(publish, /download-artifact/, "Publish uses its own build, not a downloaded tarball")
   assert.doesNotMatch(publish, /ref: refs\/tags\//, "Publish checks out the verified SHA, not the tag name")
 })
 
