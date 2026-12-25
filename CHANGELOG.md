@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.8](https://github.com/FantasticDevHQ/effect-config/compare/v0.1.7...v0.1.8) (2026-12-25)
+
+
+### Continuous Integration
+
+* **runners:** switch public OSS workflows to ubuntu-24.04 and add CI guardrails ([#25](https://github.com/FantasticDevHQ/effect-config/issues/25)) ([5064e63](https://github.com/FantasticDevHQ/effect-config/commit/5064e638ec40fa3adf58ddad62455af241fd8882))
+
 ## [0.1.7](https://github.com/FantasticDevHQ/effect-config/compare/v0.1.6...v0.1.7) (2026-12-13)
 
 
