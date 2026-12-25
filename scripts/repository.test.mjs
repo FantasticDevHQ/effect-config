@@ -9,7 +9,7 @@ const manifest = JSON.parse(read("package.json"))
 
 // FantasticDevHQ/fantastic-dev-brand-kit assets/brand/logo-mark.svg @ 0ce1aebc3e8418d7e59ce171e117cf9793dd2f3a
 const brandLogoSha256 = "4869b13bae195ef7f934fb3a1dd2b37e86700ce33bf88f9c863e7597e20c2075"
-const runner = "ubicloud-standard-2-ubuntu-2404"
+const runner = "ubuntu-24.04"
 
 test("package is the public @fantastic.dev/effect-config workspace package", () => {
   assert.equal(manifest.name, "@fantastic.dev/effect-config")
@@ -58,15 +58,10 @@ test("README quick start has a self-contained public agent prompt and manual set
   for (const url of prompt.match(/https:\/\/\S+/g) ?? []) assert.match(url, /^https:\/\/(github\.com\/FantasticDevHQ\/effect-config|www\.npmjs\.com\/package\/@fantastic\.dev\/effect-config)/)
 })
 
-// The only approved exception: npm trusted publishing and provenance reject
-// self-hosted runners, so the release Publish job runs GitHub-hosted.
-const approvedExceptions = new Map([["release.yml:publish", "ubuntu-24.04"]])
-
-test(`every CI job runs on ${runner}, except the approved Publish job`, () => {
+test(`every CI job runs on ${runner}`, () => {
   const dir = new URL("../.github/workflows/", import.meta.url)
   const workflows = readdirSync(dir).filter((name) => /\.ya?ml$/.test(name))
   assert.ok(workflows.length > 0)
-  const seenExceptions = []
   for (const name of workflows) {
     const text = readFileSync(new URL(name, dir), "utf8")
     const jobs = text.slice(text.search(/^jobs:\n/m))
@@ -76,12 +71,9 @@ test(`every CI job runs on ${runner}, except the approved Publish job`, () => {
     for (const block of blocks) {
       const job = block.slice(0, block.indexOf(":"))
       const label = block.match(/^\s+runs-on:\s*(\S+)\s*$/m)?.[1]
-      const exception = approvedExceptions.get(`${name}:${job}`)
-      if (exception !== undefined) seenExceptions.push(`${name}:${job}`)
-      assert.equal(label, exception ?? runner, `${name} job ${job} uses ${label}`)
+      assert.equal(label, runner, `${name} job ${job} uses ${label}`)
     }
   }
-  assert.deepEqual(seenExceptions, [...approvedExceptions.keys()])
 })
 
 test("tracked files stay generic", () => {
