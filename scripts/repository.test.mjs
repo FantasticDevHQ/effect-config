@@ -20,7 +20,7 @@ test("package is the public @fantastic.dev/effect-config workspace package", () 
 
 test("effect is a peer dependency with range ^4.1.4 and pinned for development", () => {
   assert.equal(manifest.peerDependencies?.effect, "^4.1.4")
-  assert.equal(manifest.devDependencies?.effect, "4.1.4")
+  assert.equal(manifest.devDependencies?.effect, "4.2.2")
   assert.equal(manifest.dependencies?.effect, undefined)
 })
 
