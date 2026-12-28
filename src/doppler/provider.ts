@@ -172,11 +172,17 @@ export const layerDoppler = <const Keys extends ReadonlyArray<KeyDefinition>>(
     Layer.provide(
       (options.token === undefined ? Doppler.CredentialsFromEnv : Doppler.fromApiKey({ apiKey: options.token })).pipe(
         // The SDK checks credentials when the layer is built. Drop its error here
-        // so callers only ever see a DopplerConfigError.
-        Layer.catchTag("ConfigError", () =>
+        // so callers only ever see a DopplerConfigError. Its message is the only
+        // thing that tells a malformed DOPPLER_API_BASE_URL from a token problem.
+        Layer.catchTag("ConfigError", (error) =>
           Layer.effect(
             Doppler.Credentials,
-            Effect.fail(new DopplerConfigError({ reason: "authentication", config: selection.config }))
+            Effect.fail(
+              new DopplerConfigError({
+                reason: error.message.startsWith("Doppler apiBaseUrl") ? "unavailable" : "authentication",
+                config: selection.config
+              })
+            )
           ))
       )
     )

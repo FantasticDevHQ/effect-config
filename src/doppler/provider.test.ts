@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest"
 import * as Doppler from "@distilled.cloud/doppler"
-import { Effect, Layer, Option, Redacted, Schema } from "effect"
+import { ConfigProvider, Effect, Layer, Option, Redacted, Schema } from "effect"
 import { inspect } from "node:util"
 import { makeConfig } from "../config.ts"
 import { defineKeys } from "../keys.ts"
@@ -118,6 +118,21 @@ describe("Doppler ConfigProvider", () => {
       expect(error.reason).toBe("authentication")
       expect(doppler.requests).toEqual([])
     })
+  })
+
+  it.effect("reports a malformed API base URL as unavailable, not as a token problem", () => {
+    const doppler = stubDoppler((name) => ({ status: 200, body: secretBody(name, "x") }))
+    const env = ConfigProvider.fromEnv({
+      env: { DOPPLER_TOKEN: Redacted.value(token), DOPPLER_API_BASE_URL: "ftp://doppler.example" }
+    })
+    return Effect.gen(function*() {
+      const error = yield* Effect.flip(
+        Layer.build(layerDoppler(keys, selection).pipe(Layer.provide(doppler.layer))).pipe(Effect.scoped)
+      )
+      expect(error).toBeInstanceOf(DopplerConfigError)
+      expect(error.reason).toBe("unavailable")
+      expect(doppler.requests).toEqual([])
+    }).pipe(Effect.provideService(ConfigProvider.ConfigProvider, env))
   })
 
   it.effect("reports a missing token as authentication", () => {
