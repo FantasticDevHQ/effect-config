@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.9](https://github.com/FantasticDevHQ/effect-config/compare/v0.1.8...v0.1.9) (2026-12-28)
+
+
+### Continuous Integration
+
+* **deps:** bump the github-actions group across 1 directory with 4 updates ([#27](https://github.com/FantasticDevHQ/effect-config/issues/27)) ([b008c53](https://github.com/FantasticDevHQ/effect-config/commit/b008c537fc11068667301b2d971e4d7ca1a85e4a))
+
 ## [0.1.8](https://github.com/FantasticDevHQ/effect-config/compare/v0.1.7...v0.1.8) (2026-12-25)
 
 
