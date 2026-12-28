@@ -170,6 +170,14 @@ export const layerDoppler = <const Keys extends ReadonlyArray<KeyDefinition>>(
   ConfigProvider.layer(makeDopplerConfigProvider(list, selection)).pipe(
     Layer.provide(layerDopplerSecrets(list, selection)),
     Layer.provide(
-      options.token === undefined ? Doppler.CredentialsFromEnv : Doppler.fromApiKey({ apiKey: options.token })
+      (options.token === undefined ? Doppler.CredentialsFromEnv : Doppler.fromApiKey({ apiKey: options.token })).pipe(
+        // The SDK checks credentials when the layer is built. Drop its error here
+        // so callers only ever see a DopplerConfigError.
+        Layer.catchTag("ConfigError", () =>
+          Layer.effect(
+            Doppler.Credentials,
+            Effect.fail(new DopplerConfigError({ reason: "authentication", config: selection.config }))
+          ))
+      )
     )
   )

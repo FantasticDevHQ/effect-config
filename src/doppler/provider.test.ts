@@ -4,6 +4,7 @@ import { Effect, Layer, Option, Redacted, Schema } from "effect"
 import { inspect } from "node:util"
 import { makeConfig } from "../config.ts"
 import { defineKeys } from "../keys.ts"
+import { DopplerConfigError } from "./error.ts"
 import { DopplerSecrets, layerDoppler, layerDopplerSecrets, makeDopplerConfigProvider } from "./provider.ts"
 import { secretBody, stubDoppler } from "./testing.ts"
 
@@ -105,6 +106,20 @@ describe("Doppler ConfigProvider", () => {
     })
   })
 
+  it.effect("reports an empty explicit token as authentication", () => {
+    const doppler = stubDoppler((name) => ({ status: 200, body: secretBody(name, "x") }))
+    return Effect.gen(function*() {
+      const error = yield* Effect.flip(
+        Layer.build(layerDoppler(keys, selection, { token: Redacted.make("") }).pipe(Layer.provide(doppler.layer))).pipe(
+          Effect.scoped
+        )
+      )
+      expect(error).toBeInstanceOf(DopplerConfigError)
+      expect(error.reason).toBe("authentication")
+      expect(doppler.requests).toEqual([])
+    })
+  })
+
   it.effect("reports a missing token as authentication", () => {
     const doppler = stubDoppler((name) => ({ status: 200, body: secretBody(name, "x") }))
     const saved = { token: process.env["DOPPLER_TOKEN"], apiKey: process.env["DOPPLER_API_KEY"] }
@@ -114,6 +129,7 @@ describe("Doppler ConfigProvider", () => {
       const error = yield* Effect.flip(
         Layer.build(layerDoppler(keys, selection).pipe(Layer.provide(doppler.layer))).pipe(Effect.scoped)
       )
+      expect(error).toBeInstanceOf(DopplerConfigError)
       expect(error.reason).toBe("authentication")
       expect(doppler.requests).toEqual([])
     }).pipe(Effect.ensuring(Effect.sync(() => {
